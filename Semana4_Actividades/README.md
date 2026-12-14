@@ -1,12 +1,13 @@
 # Semana 4: Actividades
 
-Pandas II (filtrado, ordenamiento, `concat`, `merge` y trabajo con campos) y el laboratorio 4 (Spark con Hive).
+Pandas II (filtrado, ordenamiento, `concat`, `merge` y trabajo con campos) y el laboratorio 4 (Spark con Hive y Jenkins).
 
 | Actividad | Entregable | Archivo |
 |---|---|---|
 | Trabajo: Agrupaciones y Ordenamiento | Notebook de Google Colab | `actividad_coordenadas_agrupaciones.ipynb` |
 | Caso de uso: RetailMax, ventas por tipo de cliente y categoría | Notebook de Google Colab | `caso_retailmax_merge.ipynb` |
 | Laboratorio 4: Spark con Hive | Guion de evidencias y diferencias con la guía | [`laboratorio4_spark.md`](laboratorio4_spark.md) |
+| Laboratorio 4: Jenkins | Instalación en Windows y tarea conectada a este repositorio | [`laboratorio4_jenkins.md`](laboratorio4_jenkins.md) |
 
 Los dos notebooks se guardaron ya ejecutados, así que los resultados se ven directamente en GitHub. Para correrlos en Google Colab: *Archivo → Subir notebook* y luego *Entorno de ejecución → Ejecutar todas*. No hay que instalar nada.
 
@@ -93,3 +94,10 @@ Spark 4.3.0 quedó instalado en WSL sobre YARN y conectado al Metastore de Hive 
 
 - El cliente del Metastore usa los jars de Hive 4 ya instalados, porque el cliente que trae Spark no funciona con Hive 4.
 - La memoria de Spark se ajustó a los 4,8 GB de WSL.
+
+## Laboratorio 4: Jenkins
+
+Jenkins 2.580.3 corre en Windows como servicio, con Java 21 (Temurin), en `http://localhost:8080`. La tarea `Topicos_BigData` descarga este repositorio y construye cada vez que llega un commit a `main`. [`laboratorio4_jenkins.md`](laboratorio4_jenkins.md) tiene los pasos y dos diferencias con la guía:
+
+- El repositorio es privado, así que Jenkins lo lee con un token de GitHub de solo lectura.
+- Además del *GitHub hook trigger* de la guía, la tarea revisa GitHub cada 2 minutos (`H/2 * * * *`). GitHub no puede avisarle a un Jenkins que corre en `localhost`.
