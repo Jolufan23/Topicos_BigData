@@ -2,7 +2,7 @@
 
 Guion para tomar las evidencias del laboratorio 4, siguiendo la guía [jllanosb/install-apache-spark](https://github.com/jllanosb/install-apache-spark).
 
-Spark 4.3.0 ya está instalado en `/opt/spark`, configurado y probado. Todos los comandos son para la ventana de Ubuntu. Donde dice `xxx`, pon tus iniciales.
+Spark 4.3.0 ya está instalado en `/opt/spark`, configurado y probado. Todos los comandos son para la ventana de Ubuntu. El enunciado pide cambiar `jllb` (las iniciales del profesor) por las tuyas: la base de PySpark es `pyspark_hive_jcg`.
 
 ---
 
@@ -98,7 +98,7 @@ logs.write.mode("overwrite").partitionBy("date").format("parquet").saveAsTable("
 spark.sql("SELECT * FROM logs_parquet WHERE date='2026-01-30'").show()
 ```
 
-Al final saldrá un aviso `WARN Shim_v4_1: Caught Hive MetaException ... Falling back`. Es normal (ver "Diferencias con la guía"). Para salir: `:q`.
+Con la consulta saldrá un aviso `WARN Shim_v4_1: Caught Hive MetaException ... Falling back`, con un stack trace largo. Es normal (ver "Diferencias con la guía"), y la tabla aparece igual al final. Para que el stack trace no tape la captura, ejecuta antes `sc.setLogLevel("ERROR")`, como sugiere el propio Spark al arrancar. Para salir: `:q`.
 
 Si quieres comprobar la misma tabla desde Beeline, en Hive `date` es palabra reservada y va entre comillas invertidas:
 
@@ -126,11 +126,11 @@ spark = SparkSession.builder \
 ## Evidencia 8. Base de datos, tabla e inserción con PySpark
 
 ```python
-spark.sql("CREATE DATABASE IF NOT EXISTS pyspark_hive_xxx")
+spark.sql("CREATE DATABASE IF NOT EXISTS pyspark_hive_jcg")
 spark.sql("SHOW DATABASES").show()
 
 spark.sql("""
-CREATE TABLE IF NOT EXISTS pyspark_hive_xxx.empleados (
+CREATE TABLE IF NOT EXISTS pyspark_hive_jcg.empleados (
     id INT,
     nombre STRING,
     salario DOUBLE
@@ -139,8 +139,8 @@ STORED AS PARQUET
 """)
 
 spark.sql("""
-INSERT INTO pyspark_hive_xxx.empleados VALUES
-(1, 'Tu nombre completo', 3000.0),
+INSERT INTO pyspark_hive_jcg.empleados VALUES
+(1, 'Jaime Llanos Bardales', 3000.0),
 (2, 'Luis', 4000.5),
 (3, 'María', 3500.75),
 (4, 'Diana', 2500.0),
@@ -148,11 +148,13 @@ INSERT INTO pyspark_hive_xxx.empleados VALUES
 (6, 'Judith', 1500.0)
 """)
 
-df = spark.sql("SELECT * FROM pyspark_hive_xxx.empleados")
+df = spark.sql("SELECT * FROM pyspark_hive_jcg.empleados")
 df.show()
 ```
 
 > En el README de la guía faltan las comas entre las filas del `INSERT` (desde la fila 3). Usa la versión de arriba, que es la del enunciado del laboratorio.
+>
+> Python 3.14 trae una consola nueva que, si escribes los bloques línea por línea, agrega su propia sangría y el código queda en escalera. Copia cada bloque entero y pégalo de una vez: así conserva la sangría.
 
 ## Evidencia 9. DBeaver conectado a Hive
 
@@ -160,7 +162,7 @@ df.show()
 2. *Nueva conexión → Apache Hive*.
 3. Host `localhost`, puerto `10000`, base de datos `default`, usuario `hadoop`, contraseña vacía. Ya comprobé que Windows llega a HiveServer2 en `localhost:10000`.
 4. DBeaver ofrecerá descargar el driver de Hive: acéptalo.
-5. Abre `pyspark_hive_xxx` → `empleados` y captura los datos.
+5. Abre `pyspark_hive_jcg` → `empleados` y captura los datos.
 
 ## Evidencia 10. Insertar datos en `bigdata.carrera` con PySpark
 
