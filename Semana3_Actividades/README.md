@@ -4,8 +4,12 @@ Pandas I: Series, DataFrame y agrupaciones.
 
 | Actividad | Entregable | Archivo |
 |---|---|---|
+| Métricas: throughput, latencia e IOPS | Explicación, cómo medirlas y mediciones reales en nuestro clúster | [`metricas/`](metricas/README.md) |
+| Canal de ingesta y formato de almacenamiento | Criterios, comparación medida de formatos y decisión para 7 datasets | [`ingesta/`](ingesta/README.md) |
 | Trabajo: Agrupaciones en Pandas | Notebook de Google Colab | `actividad_pokemon_agrupaciones.ipynb` |
 | Caso de uso: RetailMax con pandas | Notebook de Google Colab | `caso_retailmax_pandas.ipynb` |
+
+Las dos actividades de discusión tienen su propia carpeta, con su README y el script que hizo las mediciones.
 
 Los dos notebooks se guardaron ya ejecutados, así que los resultados se ven directamente en GitHub. Para correrlos en Google Colab: *Archivo → Subir notebook* y luego *Entorno de ejecución → Ejecutar todas*. No hay que instalar nada, porque Colab ya trae pandas.
 
