@@ -15,3 +15,6 @@ __pycache__/
 
 # Carpetas de editores
 .vs/
+
+# Datos de prueba generados por los scripts (se recrean con generar_datos.py)
+RetailMax/datos/
