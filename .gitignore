@@ -1,0 +1,17 @@
+# Archivo de credenciales
+.env
+
+# Entornos virtuales
+venv/
+myenv/
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Checkpoints de Jupyter
+.ipynb_checkpoints/
+
+# Carpetas de editores
+.vs/
