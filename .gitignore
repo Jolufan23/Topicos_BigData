@@ -18,3 +18,6 @@ __pycache__/
 
 # Datos de prueba generados por los scripts (se recrean con generar_datos.py)
 RetailMax/datos/
+
+# Datos que genera el notebook de RetailMax con pandas (semana 3)
+datos_retailmax/
