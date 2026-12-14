@@ -21,3 +21,6 @@ RetailMax/datos/
 
 # Datos que genera el notebook de RetailMax con pandas (semana 3)
 datos_retailmax/
+
+# Datos que genera el notebook de RetailMax con merge (semana 4)
+datos_retailmax_merge/
